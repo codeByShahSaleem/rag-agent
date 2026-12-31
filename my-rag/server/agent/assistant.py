@@ -3,9 +3,8 @@
 import re
 from collections.abc import Iterator
 
-from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
-
 from agent.prompt import SYSTEM_PROMPT
+from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
 from people import Employee
 from settings import model
 
@@ -18,7 +17,9 @@ def to_messages(history: list[dict]) -> list[AnyMessage]:
     messages = []
     for message in history[-KEEP_MESSAGES:]:
         text = re.sub(r"\s*\[\d+(?:, *\d+)*\]", "", message["text"])
-        messages.append(HumanMessage(text) if message["role"] == "user" else AIMessage(text))
+        messages.append(
+            HumanMessage(text) if message["role"] == "user" else AIMessage(text)
+        )
     return messages
 
 
